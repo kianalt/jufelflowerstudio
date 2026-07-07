@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="./support.js"></script>
+</head>
+
+<body>
+  <x-dc>
+    <helmet>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Markazi+Text:wght@400;500;600;700&family=Gulzar&display=swap"
+        rel="stylesheet">
+      <script src="./image-slot.js"></script>
+      <style>
+        * {
+          box-sizing: border-box;
+          letter-spacing: normal !important;
+        }
+
+        body {
+          margin: 0;
+          background: #f1e7e1;
+        }
+
+        @keyframes bb-marquee {
+          from {
+            transform: translateX(0);
+          }
+
+          to {
+            transform: translateX(-50%);
+          }
+        }
+
+        @keyframes bb-float {
+
+          0%,
+          100% {
+            transform: translateY(0);
+          }
+
+          50% {
+            transform: translateY(-16px);
+          }
+        }
+
+        image-slot {
+          display: block;
+          width: 100%;
+          height: 100%;
+        }
+
+        #bb-name::placeholder,
+        #bb-phone::placeholder,
+        #bb-message::placeholder {
+          color: rgba(253, 251, 246, .6);
+        }
+      </style>
+    </helmet>
+
+    <div dir="{{ dir }}" lang="{{ langCode }}"
+      style="background:#fbf4f0;font-family:'Vazirmatn',sans-serif;color:#4a2a30;min-height:100vh;">
+
+      <!-- Peony symbol (reused by falling icons) -->
+      <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+        <symbol id="bb-daisy" viewBox="0 0 40 40">
+          <g fill="currentColor">
+            <circle cx="20" cy="9" r="7"></circle>
+            <circle cx="31" cy="17" r="7"></circle>
+            <circle cx="27" cy="31" r="7"></circle>
+            <circle cx="13" cy="31" r="7"></circle>
+            <circle cx="9" cy="17" r="7"></circle>
+          </g>
+          <circle cx="20" cy="20" r="5.5" fill="rgba(190,140,90,0.55)"></circle>
+        </symbol>
+      </svg>
+
+      <!-- Falling peony icons (scroll-driven) -->
+      <div id="bb-petals" style="position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden;">
+        <div data-base="40" data-speed="0.20"
+          style="position:absolute;left:4%;top:0;opacity:.55;color:#e2b9ad;will-change:transform;"><svg width="40"
+            height="40">
+            <use href="#bb-daisy"></use>
+          </svg></div>
+        <div data-base="220" data-speed="0.34"
+          style="position:absolute;left:10%;top:0;opacity:.5;color:#d3a6a0;will-change:transform;"><svg width="28"
+            height="28">
+            <use href="#bb-daisy"></use>
+          </svg></div>
+        <div data-base="540" data-speed="0.27"
+          style="position:absolute;left:16%;top:0;opacity:.45;color:#ecddd6;will-change:transform;"><svg width="32"
+            height="32">
+            <use href="#bb-daisy"></use>
+          </svg></div>
+        <div data-base="120" data-speed="0.30"
+          style="position:absolute;left:84%;top:0;opacity:.55;color:#d3a6a0;will-change:transform;"><svg width="36"
+            height="36">
+            <use href="#bb-daisy"></use>
+          </svg></div>
+        <div data-base="400" data-speed="0.22"
+          style="position:absolute;left:90%;top:0;opacity:.5;color:#e2b9ad;will-change:transform;"><svg width="44"
+            height="44">
+            <use href="#bb-daisy"></use>
+          </svg></div>
+        <div data-base="660" data-speed="0.38"
+          style="position:absolute;left:95%;top:0;opacity:.45;color:#ecddd6;will-change:transform;"><svg width="26"
+            height="26">
+            <use href="#bb-daisy"></use>
+          </svg></div>
+        <div data-base="300" data-speed="0.16"
+          style="position:absolute;left:48%;top:0;opacity:.35;color:#d3a6a0;will-change:transform;"><svg width="30"
+            height="30">
+            <use href="#bb-daisy"></use>
+          </svg></div>
+      </div>
+
+      <!-- Header -->
+      <header style="background:#fdf8f5;border-bottom:1px solid #ecdcd5;">
+        <div
+          style="max-width:1240px;margin:0 auto;padding:0 40px;height:96px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;">
+          <nav
+            style="display:flex;gap:34px;font-family:'Markazi Text',serif;font-size:21px;color:#6e1230;align-items:center;">
+            <span style="cursor:pointer;" onClick="{{ goHome }}" data-comment-anchor="836ad25ca8-span">{{ t.navHome
+              }}</span>
+            <div style="position:relative;" data-comment-anchor="547a2b1ff2-span">
+              <span style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;" onClick="{{ toggleShop }}">{{
+                t.navShop }} <span style="font-size:12px;">&#9662;</span></span>
+              <div
+                style="position:absolute;top:36px;inset-inline-start:0;min-width:184px;background:#fdf8f5;border:1px solid #ecdcd5;border-radius:4px;box-shadow:0 14px 32px rgba(80,22,38,.16);padding:8px 0;z-index:50;display:{{ shopMenuDisplay }};">
+                <sc-for list="{{ shopItems }}" as="si" hint-placeholder-count="4">
+                  <div style="padding:9px 22px;font-size:19px;color:#6e1230;cursor:pointer;white-space:nowrap;"
+                    style-hover="background:#f3e7e2;" onClick="{{ si.go }}">{{ si.name }}</div>
+                </sc-for>
+              </div>
+            </div>
+            <span style="cursor:pointer;" onClick="{{ goAbout }}" data-comment-anchor="0cc8f943a5-span">{{ t.navAbout
+              }}</span>
+            <span style="cursor:pointer;" onClick="{{ goFaq }}" data-comment-anchor="48bd201e53-span">{{ t.navFaq
+              }}</span>
+            <span style="cursor:pointer;" onClick="{{ goContact }}" data-comment-anchor="d999d9c1f0-span">{{
+              t.navContact }}</span>
+          </nav>
+          <div style="display:flex;align-items:center;justify-content:center;">
+            <img src="jufel-logo.png" alt="Jufel" style="height:78px;width:auto;display:block;" />
+          </div>
+          <div data-dc-tpl-keep="lang"
+            style="display:flex;gap:18px;align-items:center;justify-content:flex-end;color:#6e1230;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+              style="cursor:pointer;">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+            </svg>
+            <div
+              style="display:inline-flex;background:#6e1230;border-radius:20px;overflow:hidden;font-family:'Markazi Text',serif;font-size:16px;font-weight:600;">
+              <span style="padding:6px 16px;cursor:pointer;background:{{ faBg }};color:{{ faColor }};"
+                onClick="{{ setFa }}">FA</span>
+              <span style="padding:6px 16px;cursor:pointer;background:{{ enBg }};color:{{ enColor }};"
+                onClick="{{ setEn }}">EN</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero -->
+      <section id="home" style="background:#ecd6cf;">
+        <div
+          style="max-width:1240px;margin:0 auto;padding:64px 40px;display:grid;grid-template-columns:1.04fr 0.96fr;gap:64px;align-items:center;">
+
+          <!-- copy -->
+          <div>
+            <div style="font-family:'Markazi Text',serif;font-size:20px;color:#b06a74;">{{ t.heroEyebrow }}</div>
+            <h1
+              style="margin:14px 0 0;font-family:'Markazi Text',serif;font-weight:600;color:#6e1230;font-size:62px;line-height:1.25;">
+              {{ t.heroT1 }}<span style="color:#9c3a4e;">{{ t.heroAccent }}</span><br>
+              {{ t.heroT2 }}
+            </h1>
+            <p
+              style="font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:16px;line-height:2;color:#6b4f54;max-width:460px;margin:24px 0 0;">
+              {{ t.heroPara }}
+            </p>
+            <div style="display:flex;gap:18px;align-items:center;margin-top:34px;">
+              <button
+                style="background:#6e1230;color:#fff;border:none;border-radius:26px;padding:14px 44px;font-family:'Markazi Text',serif;font-size:19px;cursor:pointer;"
+                onClick="{{ goShop }}" data-comment-anchor="b9602643c9-button">{{ t.heroBtn }}</button>
+              <span
+                style="font-family:'Markazi Text',serif;font-size:20px;color:#6e1230;border-bottom:1px solid #c8a39a;padding-bottom:3px;cursor:pointer;"
+                onClick="{{ goAbout }}" data-comment-anchor="641f326b2c-span">{{ t.heroStory }}</span>
+            </div>
+          </div>
+
+          <!-- video panel -->
+          <div style="position:relative;display:flex;justify-content:center;">
+            <div
+              style="position:absolute;top:24px;right:6%;width:78%;height:94%;background:#e6d6d0;border-radius:240px 240px 10px 10px;">
+            </div>
+            <div
+              style="position:relative;width:440px;max-width:100%;aspect-ratio:9/14;border-radius:230px 230px 12px 12px;overflow:hidden;box-shadow:0 26px 60px rgba(80,22,38,.24);background:#e8d8d2;">
+              <video id="bloom-hero-video" src="bloom-video.mp4" autoplay muted loop playsinline
+                style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+              <div
+                style="position:absolute;inset:0;background:linear-gradient(to top,rgba(80,22,38,.16),rgba(80,22,38,0) 42%);pointer-events:none;">
+              </div>
+              <div
+                style="position:absolute;left:0;right:0;bottom:30px;text-align:center;color:#fdf8f5;pointer-events:none;">
+                <div style="font-family:'Gulzar',serif;font-size:26px;line-height:1.6;">{{ t.videoCaption }}</div>
+              </div>
+            </div>
+            <div
+              style="position:absolute;left:2%;bottom:34px;background:#fdf8f5;border-radius:4px;padding:12px 22px;box-shadow:0 10px 26px rgba(80,22,38,.16);">
+              <div style="font-family:'Markazi Text',serif;font-size:22px;color:#6e1230;">{{ t.chip }}</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Marquee -->
+      <div
+        style="background:#6e1230;color:#f3e7e2;overflow:hidden;white-space:nowrap;height:44px;display:flex;align-items:center;">
+        <div
+          style="display:inline-flex;gap:46px;font-family:'Markazi Text',serif;font-size:19px;animation:bb-marquee 26s linear infinite;padding-left:46px;">
+          {{ marqueeItems }}
+        </div>
+      </div>
+
+      <!-- Shop by Categories -->
+      <section id="shop" style="max-width:1180px;margin:0 auto;padding:70px 40px 30px;">
+        <h2
+          style="text-align:center;font-family:'Markazi Text',serif;font-weight:500;font-size:42px;color:#6e1230;margin:0 0 44px;">
+          {{ t.shopHeading }}</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;">
+          <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="3">
+            <div style="cursor:pointer;">
+              <div
+                style="position:relative;height:300px;border-radius:130px 130px 0 0;overflow:hidden;background:#e8d8d2;">
+                <image-slot id="{{ cat.id }}" placeholder="{{ cat.placeholder }}" shape="rect"></image-slot>
+                <div
+                  style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#6e1230;color:#f6ece7;font-family:'Markazi Text',serif;font-size:22px;padding:5px 26px;border-radius:3px;white-space:nowrap;">
+                  {{ cat.name }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- Floral Vases Collection -->
+      <section style="max-width:1180px;margin:0 auto;padding:60px 40px 70px;">
+        <h2
+          style="text-align:center;font-family:'Markazi Text',serif;font-weight:500;font-size:38px;color:#6e1230;margin:0 0 46px;">
+          {{ t.prodHeading }}</h2>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:34px;">
+          <sc-for list="{{ products }}" as="p" hint-placeholder-count="4">
+            <div style="cursor:pointer;">
+              <div style="height:330px;border-radius:6px;overflow:hidden;background:#ecddd6;">
+                <image-slot id="{{ p.id }}" placeholder="{{ p.placeholder }}" shape="rect"></image-slot>
+              </div>
+              <div style="font-family:'Markazi Text',serif;font-size:23px;color:#6e1230;margin-top:14px;">{{ p.name }}
+              </div>
+              <div
+                style="font-family:'Vazirmatn',sans-serif;font-weight:500;font-size:14px;color:#8a5a60;margin-top:4px;">
+                {{ p.price }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;justify-content:center;margin-top:50px;">
+          <button
+            style="background:#5a0f26;color:#f6ece7;border:none;padding:12px 42px;font-family:'Markazi Text',serif;font-size:18px;cursor:pointer;border-radius:2px;">{{
+            t.viewAll }}</button>
+        </div>
+      </section>
+
+      <!-- Our Advantages -->
+      <section style="background:#6e1230;padding:74px 40px;" data-comment-anchor="4e4a83c7ce-section">
+        <div style="max-width:1080px;margin:0 auto;">
+          <h2
+            style="font-family:'Markazi Text',serif;font-weight:500;font-size:36px;color:#fbf4f0;margin:0 0 46px;text-align:center;"
+            data-comment-anchor="428af28dde-h2">{{ t.advHeading }}</h2>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;">
+            <sc-for list="{{ advantages }}" as="a" hint-placeholder-count="4">
+              <div style="text-align:center;">
+                <div style="color:#e7c3bd;display:flex;justify-content:center;">
+                  <span style="display:inline-flex;">{{ a.svg }}</span>
+                </div>
+                <div style="font-family:'Markazi Text',serif;font-size:23px;color:#fdf8f5;margin-top:14px;">{{ a.title
+                  }}</div>
+                <p
+                  style="font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:13px;line-height:1.9;color:rgba(253,247,244,.72);margin:6px 0 0;">
+                  {{ a.text }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Us -->
+      <section id="about" style="background:#fbf4f0;padding:78px 40px;" data-comment-anchor="f59b74c9b8-section">
+        <div
+          style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center;">
+          <div style="position:relative;height:440px;">
+            <div
+              style="position:absolute;inset:0;border-radius:200px 200px 6px 6px;overflow:hidden;background:#e8d8d2;">
+              <image-slot id="about-img" placeholder="{{ t.aboutImgPh }}" shape="rect"></image-slot>
+            </div>
+          </div>
+          <div>
+            <div style="font-family:'Markazi Text',serif;font-size:20px;color:#b06a74;">{{ t.aboutEyebrow }}</div>
+            <h2
+              style="font-family:'Markazi Text',serif;font-weight:500;font-size:46px;line-height:1.3;color:#6e1230;margin:10px 0 0;">
+              {{ t.aboutH2a }}<span style="font-family:'Gulzar',serif;font-size:34px;color:#9c3a4e;line-height:2;">{{
+                t.aboutH2accent }}</span>
+            </h2>
+            <p
+              style="font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:15px;line-height:2.1;color:#6b4f54;margin:22px 0 0;max-width:480px;">
+              {{ t.aboutPara1 }}
+            </p>
+            <p
+              style="font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:15px;line-height:2.1;color:#6b4f54;margin:14px 0 0;max-width:480px;">
+              {{ t.aboutPara2 }}
+            </p>
+            <button
+              style="margin-top:30px;background:transparent;color:#5a0f26;border:1px solid #5a0f26;padding:11px 38px;font-family:'Markazi Text',serif;font-size:18px;cursor:pointer;border-radius:2px;">{{
+              t.aboutBtn }}</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" style="background:#6e1230;padding:74px 40px;">
+        <div style="max-width:820px;margin:0 auto;">
+          <h2
+            style="text-align:center;font-family:'Markazi Text',serif;font-weight:500;font-size:38px;color:#fdf8f5;margin:0 0 40px;">
+            {{ t.faqHeading }}</h2>
+          <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4">
+            <div style="border-bottom:1px solid rgba(253,251,246,.25);padding:20px 4px;cursor:pointer;"
+              onClick="{{ f.toggle }}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;">
+                <span style="font-family:'Markazi Text',serif;font-size:23px;color:#fdf8f5;">{{ f.q }}</span>
+                <span style="color:#e7c3bd;font-size:24px;line-height:1;">{{ f.sign }}</span>
+              </div>
+              <p
+                style="font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:14px;line-height:2;color:rgba(253,247,244,.78);margin:12px 0 0;max-width:700px;display:{{ f.adisplay }};">
+                {{ f.a }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- Event Flowers carousel -->
+      <section style="background:#efe0da;padding:64px 40px 78px;">
+        <div style="max-width:1180px;margin:0 auto;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:26px;margin-bottom:42px;">
+            <svg width="120" height="48" viewBox="0 0 120 48" fill="none" stroke="#b06a74" stroke-width="1">
+              <path d="M118 24c-30 0-60-16-100-16M118 24c-20 4-42 2-58-6"></path>
+              <circle cx="14" cy="10" r="3"></circle>
+              <circle cx="22" cy="6" r="2.4"></circle>
+            </svg>
+            <h2
+              style="font-family:'Gulzar',serif;font-weight:400;font-size:46px;color:#b06a74;margin:0;line-height:1.9;">
+              {{ t.eventHeading }}</h2>
+            <svg width="120" height="48" viewBox="0 0 120 48" fill="none" stroke="#b06a74" stroke-width="1"
+              style="transform:scaleX(-1);">
+              <path d="M118 24c-30 0-60-16-100-16M118 24c-20 4-42 2-58-6"></path>
+              <circle cx="14" cy="10" r="3"></circle>
+              <circle cx="22" cy="6" r="2.4"></circle>
+            </svg>
+          </div>
+
+          <div style="position:relative;overflow:hidden;height:500px;" dir="ltr">
+            <div
+              style="position:absolute;top:50%;left:50%;display:flex;align-items:center;gap:30px;perspective:1300px;transition:transform .9s cubic-bezier(.55,.06,.18,1);transform:{{ trackTransform }};"
+              data-comment-anchor="3e99548b50-div">
+              <sc-for list="{{ events }}" as="ev" hint-placeholder-count="6">
+                <div
+                  style="flex:0 0 300px;width:300px;height:430px;opacity:{{ ev.op }};transform-origin:center;transform:{{ ev.tf }};transition:transform .9s cubic-bezier(.34,1.4,.4,1),opacity .8s ease;">
+                  <div
+                    style="width:100%;height:100%;border-radius:6px;overflow:hidden;background:#e9d9d3;box-shadow:0 14px 34px rgba(80,22,38,.2);animation:{{ ev.anim }};">
+                    <image-slot id="{{ ev.id }}" placeholder="{{ ev.placeholder }}" shape="rect"></image-slot>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div onClick="{{ prev }}"
+              style="position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(253,251,246,.9);box-shadow:0 2px 10px rgba(80,22,38,.16);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5a0f26;font-size:20px;">
+              &#8250;</div>
+            <div onClick="{{ next }}"
+              style="position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(253,251,246,.9);box-shadow:0 2px 10px rgba(80,22,38,.16);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5a0f26;font-size:20px;">
+              &#8249;</div>
+          </div>
+
+          <div style="text-align:center;margin-top:20px;">
+            <div style="font-family:'Markazi Text',serif;font-size:18px;color:#b06a74;">{{ t.eventSub }}</div>
+            <div style="font-family:'Gulzar',serif;font-size:40px;line-height:1.9;color:#6e1230;margin-top:18px;">{{
+              activeName }}</div>
+          </div>
+
+          <div style="display:flex;justify-content:center;gap:12px;margin-top:26px;">
+            <sc-for list="{{ dots }}" as="d" hint-placeholder-count="4">
+              <div onClick="{{ d.go }}"
+                style="width:{{ d.w }};height:9px;border-radius:9px;cursor:pointer;transition:all .4s ease;background:{{ d.color }};">
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact"
+        style="position:relative;overflow:hidden;background:linear-gradient(155deg,#6e1230 0%,#8a2440 55%,#b06a74 100%);"
+        data-comment-anchor="476d8872f4-section">
+        <div
+          style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:84px 40px 0;pointer-events:none;">
+          <div style="text-align:center;">
+            <h2 style="font-family:'Gulzar',serif;font-size:58px;line-height:1.5;color:#fdf8f5;margin:0;">{{
+              t.contactHeading }}</h2>
+          </div>
+
+          <div
+            style="width:100%;max-width:1080px;pointer-events:auto;border-top:1px solid rgba(253,251,246,.3);margin-top:36px;padding:46px 0 60px;"
+            data-comment-anchor="2b466c03b9-div">
+            <div style="display:grid;grid-template-columns:1.1fr 1fr 0.9fr;gap:44px;align-items:start;color:#fdf8f5;">
+              <div data-comment-anchor="d793cec73a-div">
+                <div style="display:flex;flex-direction:column;gap:12px;max-width:340px;">
+                  <input id="bb-name" type="text" placeholder="{{ t.phName }}"
+                    style="width:100%;background:rgba(253,251,246,.08);border:1px solid rgba(253,251,246,.5);border-radius:2px;outline:none;padding:12px 16px;font-family:'Vazirmatn',sans-serif;font-size:14px;color:#fdf8f5;" />
+                  <input id="bb-phone" type="tel" placeholder="{{ t.phPhone }}"
+                    style="width:100%;background:rgba(253,251,246,.08);border:1px solid rgba(253,251,246,.5);border-radius:2px;outline:none;padding:12px 16px;font-family:'Vazirmatn',sans-serif;font-size:14px;color:#fdf8f5;" />
+                  <textarea id="bb-message" rows="3" placeholder="{{ t.phMsg }}"
+                    style="width:100%;resize:vertical;background:rgba(253,251,246,.08);border:1px solid rgba(253,251,246,.5);border-radius:2px;outline:none;padding:12px 16px;font-family:'Vazirmatn',sans-serif;font-size:14px;color:#fdf8f5;"></textarea>
+                  <button
+                    style="align-self:flex-start;background:#fdf8f5;color:#6e1230;border:none;padding:10px 32px;font-family:'Markazi Text',serif;font-size:18px;cursor:pointer;border-radius:2px;">{{
+                    t.sendBtn }}</button>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:18px;">
+                <div>
+                  <div style="font-family:'Markazi Text',serif;font-size:16px;color:rgba(253,251,246,.7);">{{
+                    t.addrLabel }}</div>
+                  <div style="font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:15px;margin-top:4px;">{{
+                    t.addrVal }}</div>
+                </div>
+                <div>
+                  <div style="font-family:'Markazi Text',serif;font-size:16px;color:rgba(253,251,246,.7);">{{
+                    t.phoneLabel }}</div>
+                  <div style="font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:15px;margin-top:4px;">{{
+                    t.phoneVal }}</div>
+                </div>
+                <div
+                  style="display:flex;gap:26px;margin-top:6px;font-family:'Markazi Text',serif;font-size:18px;color:rgba(253,251,246,.92);flex-wrap:wrap;">
+                  <span style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.5">
+                      <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                      <circle cx="12" cy="12" r="4"></circle>
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    {{ t.insta }}
+                  </span>
+                  <span style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.54-3.7 8.24-8.25 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.25 8.25-8.25zm4.71 10.32c-.26-.13-1.52-.75-1.76-.84-.24-.09-.41-.13-.58.13-.17.26-.67.84-.82 1.01-.15.17-.3.2-.56.07-.26-.13-1.09-.4-2.08-1.28-.77-.69-1.29-1.53-1.44-1.79-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.46.13-.15.17-.26.26-.43.09-.17.04-.32-.02-.45-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44l-.5-.01c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.15s.92 2.49 1.05 2.66c.13.17 1.82 2.78 4.41 3.9.62.27 1.1.43 1.47.55.62.2 1.18.17 1.63.1.5-.07 1.52-.62 1.74-1.22.21-.6.21-1.11.15-1.22-.06-.11-.24-.17-.5-.3z">
+                      </path>
+                    </svg>
+                    {{ t.whatsapp }}
+                  </span>
+                  <span style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M21.4 3.3a1.2 1.2 0 0 0-1.25-.18L3.2 9.8c-.95.37-.9 1.74.07 2.04l4.2 1.3 1.6 5.1c.27.85 1.36 1.06 1.93.37l2.16-2.6 4.1 3.02c.62.46 1.5.13 1.67-.62l3-13.4a1.2 1.2 0 0 0-.53-1.3zM9.7 13.3l8-5.3-6.3 6.1c-.2.2-.33.46-.37.74l-.27 1.93-1.06-3.47z">
+                      </path>
+                    </svg>
+                    {{ t.bale }}
+                  </span>
+                </div>
+              </div>
+
+              <div
+                style="height:300px;border-radius:6px;overflow:hidden;background:rgba(253,251,246,.1);border:1px solid rgba(253,251,246,.35);">
+                <image-slot id="contact-photo" placeholder="{{ t.contactPhotoPh }}" shape="rect"></image-slot>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </x-dc>
+  <script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { ev: 0, shopOpen: false, lang: 'fa', faqOpen: 0 };
+
+  scrollToId(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 90;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+  componentDidMount() {
+    this._timer = setInterval(() => {
+      this.setState(s => ({ ev: (s.ev + 1) % this._n }));
+    }, 3200);
+    this._initPetals();
+    this._initHeroVideo();
+  }
+  componentWillUnmount() {
+    if (this._timer) clearInterval(this._timer);
+    if (this._petalCleanup) this._petalCleanup();
+    if (this._raf2) cancelAnimationFrame(this._raf2);
+    if (this._videoCleanup) this._videoCleanup();
+  }
+
+  _initHeroVideo() {
+    const v = document.getElementById('bloom-hero-video');
+    if (!v) return;
+    v.muted = true; v.defaultMuted = true; v.autoplay = true; v.loop = false; v.playsInline = true;
+    const END = 9.4;
+    const play = () => { if (!v.paused) return; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); };
+    const restore = () => {
+      try {
+        const saved = parseFloat(localStorage.getItem('bloomHeroVideoTime') || '0');
+        if (isFinite(saved) && saved > 0.2 && saved < END - 0.3) v.currentTime = saved;
+      } catch (e) {}
+      play();
+    };
+    if (v.readyState >= 1) restore(); else v.addEventListener('loadedmetadata', restore, { once: true });
+    let tries = 0;
+    const poll = setInterval(() => { play(); if (!v.paused) tries++; else tries = 0; if (tries > 6) clearInterval(poll); }, 500);
+    const onTime = () => {
+      if (v.currentTime >= END) { v.currentTime = 0; play(); return; }
+      try { localStorage.setItem('bloomHeroVideoTime', String(v.currentTime)); } catch (e) {}
+    };
+    v.addEventListener('timeupdate', onTime);
+    const onEnded = () => { v.currentTime = 0; play(); };
+    v.addEventListener('ended', onEnded);
+    v.addEventListener('canplay', play);
+    const onVis = () => { if (!document.hidden) play(); };
+    document.addEventListener('visibilitychange', onVis);
+    this._videoCleanup = () => {
+      clearInterval(poll);
+      v.removeEventListener('timeupdate', onTime);
+      v.removeEventListener('ended', onEnded);
+      v.removeEventListener('canplay', play);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }
+
+  _initPetals() {
+    const wrap = document.getElementById("bb-petals");
+    if (!wrap) return;
+    const H = () => window.innerHeight;
+    const items = Array.prototype.slice.call(wrap.children).map((el) => ({
+      el,
+      y: Math.random() * H(),
+      vy: 0.12 + Math.random() * 0.22,
+      sway: 16 + Math.random() * 26,
+      phase: Math.random() * Math.PI * 2,
+      ph2: 0.012 + Math.random() * 0.012,
+      rot: Math.random() * 360,
+      rs: (Math.random() < 0.5 ? -1 : 1) * (0.25 + Math.random() * 0.7),
+    }));
+
+    let lastY = window.scrollY || 0;
+    let boost = 0;
+    const onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      boost += Math.min(Math.abs(y - lastY) * 0.08, 7);
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const tick = () => {
+      this._raf2 = requestAnimationFrame(tick);
+      boost *= 0.9;
+      const h = H();
+      items.forEach((p) => {
+        p.y += p.vy + boost;
+        p.phase += p.ph2;
+        p.rot += p.rs + boost * 0.15;
+        if (p.y > h + 60) p.y = -60;
+        const sway = Math.sin(p.phase) * p.sway;
+        p.el.style.transform = "translate(" + sway + "px," + p.y + "px) rotate(" + p.rot + "deg)";
+      });
+    };
+    tick();
+
+    this._petalCleanup = () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(this._raf2);
+    };
+  }
+
+  goEv(i) {
+    if (this._timer) clearInterval(this._timer);
+    this.setState({ ev: (i + this._n) % this._n });
+    this._timer = setInterval(() => {
+      this.setState(s => ({ ev: (s.ev + 1) % this._n }));
+    }, 3200);
+  }
+
+  _dict() {
+    return {
+      fa: {
+        navHome: "خانه", navShop: "فروشگاه", navAbout: "درباره ما", navFaq: "سوالات", navContact: "تماس",
+        shopBouquet: "دسته‌گل", shopBox: "باکس گل", shopGlass: "گلدان شیشه‌ای", shopAll: "همه",
+        m1: "سفارش خود را ۲۴ ساعت قبل ثبت کنید", m2: "کالکشن جدید ما را ببینید",
+        heroEyebrow: "هر روز دست‌ساز", heroT1: "آرزوها را ", heroAccent: "با گل", heroT2: "بیان کنید",
+        heroPara: "جان‌گرفتن هر دسته‌گل را در استودیوی ما تماشا کنید — شاخه‌های فصلی که سحرگاه دست‌چین و تنها برای شما آراسته می‌شوند.",
+        heroBtn: "خرید کنید", heroStory: "داستان ما", videoCaption: "گل‌آرایی ژوفل", chip: "ترکیب گل و هنر",
+        shopHeading: "خرید بر اساس دسته‌بندی", prodHeading: "مجموعه گلدان‌های گل", viewAll: "مشاهده همه",
+        advHeading: "مزیت‌های ما",
+        adv: [
+          { title: "گل تازه روزانه", text: "هر شاخه سحرگاه دست‌چین و در همان روز آراسته می‌شود." },
+          { title: "دست‌ساز با عشق", text: "هر دسته‌گل با دقت توسط گل‌آرایان حرفه‌ای ساخته می‌شود." },
+          { title: "ارسال سریع", text: "تحویل همان‌روز در سراسر تهران، تازه و سالم به دست شما." },
+          { title: "سفارش دلخواه", text: "ترکیب رنگ و گل را مطابق سلیقه و مناسبت شما می‌سازیم." },
+        ],
+        aboutImgPh: "عکس فروشگاه یا گل‌آرا را بکشید",
+        aboutEyebrow: "داستان ما", aboutH2a: "گل‌های دست‌ساز، ", aboutH2accent: "با عشق ساخته شده",
+        aboutPara1: "در ژوفل باور داریم هر دسته‌گل داستانی دارد. گل‌آرایان ما سحرگاه هر شاخه را دست‌چین می‌کنند و گل‌های فصلی را به آثاری بدل می‌کنند که آنچه را گاه کلمات نمی‌توانند بگویند، بیان می‌کند.",
+        aboutPara2: "از محبت‌های روزمره تا بزرگ‌ترین لحظه‌های زندگی، ما اینجاییم تا آن را با گل بگویید.",
+        aboutBtn: "بیشتر بدانید",
+        faqHeading: "سوالات متداول",
+        faq: [
+          { q: "چگونه سفارش ثبت کنم؟", a: "دسته‌گل دلخواه را از فروشگاه انتخاب کنید یا با ما تماس بگیرید؛ سفارش‌ها را تا ۲۴ ساعت قبل دریافت می‌کنیم." },
+          { q: "آیا ارسال در همان روز دارید؟", a: "بله، برای سفارش‌های ثبت‌شده تا ظهر، تحویل همان‌روز در سراسر تهران انجام می‌شود." },
+          { q: "آیا گل‌ها تازه هستند؟", a: "تمام شاخه‌ها سحرگاه دست‌چین و در همان روز آراسته می‌شوند." },
+          { q: "روش‌های پرداخت چیست؟", a: "پرداخت آنلاین با کارت بانکی یا پرداخت نقدی هنگام تحویل." },
+        ],
+        eventHeading: "گل‌های مراسم", eventSub: "گل برای هر مناسبت",
+   events: [
+            "عروسی",
+            "کریسمس",
+            "شب یلدا",
+            "روز زن",
+            "روز مادر",
+            "هالووین"
+        ],
+        eventPh: ["عکس عروسی را بکشید", "عکس تولد را بکشید", "عکس سالگرد را بکشید", "عکس تسلیت را بکشید", "عکس جشن را بکشید", "عکس دسته‌گل را بکشید"],
+        prod: [
+            "باکس دایانا",
+            "باکس قناری",
+            "گلدان ملکه",
+            "باکس دلبر"
+        ],
+        prodPrice: [
+            "۷٬۵۵۰٬۰۰۰ تومان",
+            "۴٬۹۰۰٬۰۰۰ تومان",
+            "۱۵٬۰۰۰٬۰۰۰ تومان",
+            "۷٬۹۰۰٬۰۰۰ تومان"
+        ],
+        contactHeading: "تماس با ما", phName: "نام شما", phPhone: "شماره تماس", phMsg: "پیام شما", sendBtn: "ارسال پیام",
+        addrLabel: "آدرس", addrVal: "تهران، خیابان پاسداران", phoneLabel: "تماس", phoneVal: "۰۲۱ ۱۲۳ ۴۵۶۷",
+        insta: "اینستاگرام", whatsapp: "واتساپ", bale: "بله", contactPhotoPh: "یک عکس بکشید",
+      },
+      en: {
+        navHome: "Home", navShop: "Shop", navAbout: "About", navFaq: "FAQ", navContact: "Contact",
+        shopBouquet: "Bouquets", shopBox: "Flower Box", shopGlass: "Glass Vase", shopAll: "All",
+        m1: "Place your order 24 hours in advance", m2: "See our new collection",
+        heroEyebrow: "Handmade every day", heroT1: "Express your ", heroAccent: "wishes", heroT2: "with flowers",
+        heroPara: "Watch every bouquet come to life in our studio — seasonal stems hand-picked at dawn and arranged just for you.",
+        heroBtn: "Shop now", heroStory: "Our story", videoCaption: "Jufel Floristry", chip: "Where flowers meet art",
+        shopHeading: "Shop by category", prodHeading: "Floral Vase Collection", viewAll: "View all",
+        advHeading: "Our Advantages",
+        adv: [
+          { title: "Fresh flowers daily", text: "Every stem is hand-picked at dawn and arranged the same day." },
+          { title: "Handmade with love", text: "Each bouquet is crafted with care by professional florists." },
+          { title: "Fast delivery", text: "Same-day delivery across Tehran, fresh and intact to your door." },
+          { title: "Custom orders", text: "We arrange colors and blooms to match your taste and occasion." },
+        ],
+        aboutImgPh: "Drop a photo of the shop or florist",
+        aboutEyebrow: "Our Story", aboutH2a: "Handmade flowers, ", aboutH2accent: "made with love",
+        aboutPara1: "At Jufel we believe every bouquet tells a story. Our florists hand-pick each stem at dawn and turn seasonal blooms into pieces that say what words sometimes cannot.",
+        aboutPara2: "From everyday gestures to life's biggest moments, we are here so you can say it with flowers.",
+        aboutBtn: "Learn more",
+        faqHeading: "Frequently Asked Questions",
+        faq: [
+          { q: "How do I place an order?", a: "Choose your bouquet from the shop or contact us; we accept orders up to 24 hours in advance." },
+          { q: "Do you offer same-day delivery?", a: "Yes, for orders placed before noon we deliver the same day across Tehran." },
+          { q: "Are the flowers fresh?", a: "All stems are hand-picked at dawn and arranged the same day." },
+          { q: "What payment methods do you accept?", a: "Online payment by bank card or cash on delivery." },
+        ],
+        eventHeading: "Event Flowers", eventSub: "Flowers for every occasion",
+        events: ["Wedding", "Birthday", "Anniversary", "Condolences", "Celebrations", "Just because"],
+        eventPh: ["Drop a wedding photo", "Drop a birthday photo", "Drop an anniversary photo", "Drop a condolence photo", "Drop a celebration photo", "Drop a bouquet photo"],
+        prod: ["Pastel Pink", "With Love", "Sweet Lavender", "Gratitude"],
+        prodPrice: ["1,550,000 Toman", "2,000,000 Toman", "3,000,000 Toman", "3,000,000 Toman"],
+        contactHeading: "Contact Us", phName: "Your name", phPhone: "Phone number", phMsg: "Your message", sendBtn: "Send message",
+        addrLabel: "Address", addrVal: "Tehran, Pasdaran St.", phoneLabel: "Phone", phoneVal: "021 123 4567",
+        insta: "Instagram", whatsapp: "WhatsApp", bale: "Bale", contactPhotoPh: "Drop a photo",
+      },
+    };
+  }
+
+  renderVals() {
+    const lang = this.state.lang || 'fa';
+    const t = this._dict()[lang];
+    const faActive = lang === 'fa';
+
+    const seq = [];
+    const phrases = [t.m1, t.m2];
+    for (let i = 0; i < 8; i++) {
+      seq.push(React.createElement("span", { key: "m" + i, style: { display: "inline-flex", alignItems: "center", gap: "46px" } },
+        phrases[i % 2],
+        React.createElement("span", { style: { opacity: .5 } }, "\u2022")
+      ));
+    }
+
+    const evIds = ["ev-1", "ev-2", "ev-3", "ev-4", "ev-5", "ev-6"];
+    this._n = evIds.length;
+    const cur = this.state.ev;
+    const STEP = 330;
+    const events = evIds.map((id, i) => {
+      const base = { id, name: t.events[i], placeholder: t.eventPh[i] };
+      const d = i - cur;
+      if (d === 0) return { ...base, tf: "scale(1) rotateY(0deg) translateY(0)", op: "1", anim: "bb-float 4.8s ease-in-out infinite" };
+      const dir = d < 0 ? 1 : -1;
+      const far = Math.abs(d) >= 2;
+      return { ...base, tf: "scale(" + (far ? 0.66 : 0.78) + ") rotateY(" + (dir * (far ? 38 : 30)) + "deg) translateY(28px)", op: far ? "0.32" : "0.55", anim: "none" };
+    });
+
+    const svgIcon = (paths) => React.createElement("svg", { width: 26, height: 26, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" }, ...paths.map((d, i) => React.createElement("path", { key: i, d })));
+    const advIcons = [
+      ["M12 2C9 6 7 8 7 12a5 5 0 0 0 10 0c0-4-2-6-5-10z"],
+      ["M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"],
+      ["M1 3h13v10H1z", "M14 7h4l3 3v3h-7", "M5.5 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z", "M17.5 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"],
+      ["M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 17l.9-5.4L4.2 7.7l5.4-.8z"],
+    ];
+    const advantages = t.adv.map((a, i) => ({ title: a.title, text: a.text, svg: svgIcon(advIcons[i]) }));
+
+    const dots = evIds.map((id, i) => ({ go: () => this.goEv(i), w: i === cur ? "30px" : "9px", color: i === cur ? "#6e1230" : "#d8bcb6" }));
+
+    const faqOpen = this.state.faqOpen;
+    const faqs = t.faq.map((f, i) => ({
+      q: f.q, a: f.a,
+      sign: faqOpen === i ? "\u2212" : "+",
+      adisplay: faqOpen === i ? "block" : "none",
+      toggle: () => this.setState(s => ({ faqOpen: s.faqOpen === i ? -1 : i })),
+    }));
+
+    const shopItems = [t.shopBouquet, t.shopBox, t.shopGlass, t.shopAll].map(name => ({
+      name, go: () => { this.setState({ shopOpen: false }); this.scrollToId('shop'); },
+    }));
+
+    const catIds = ["cat-bouquet", "cat-box", "cat-glass"];
+    const catNames = [t.shopBouquet, t.shopBox, t.shopGlass];
+    const catPh = lang === 'fa'
+      ? ["عکس دسته‌گل را بکشید", "عکس باکس گل را بکشید", "عکس گلدان شیشه‌ای را بکشید"]
+      : ["Drop a bouquet photo", "Drop a flower box photo", "Drop a glass vase photo"];
+    const categories = catIds.map((id, i) => ({ id, name: catNames[i], placeholder: catPh[i] }));
+
+    const prodIds = ["prod-1", "prod-2", "prod-3", "prod-4"];
+    const prodPh = lang === 'fa' ? "عکس محصول را بکشید" : "Drop a product photo";
+    const products = prodIds.map((id, i) => ({ id, name: t.prod[i], price: t.prodPrice[i], placeholder: prodPh }));
+
+    return {
+      t,
+      dir: faActive ? "rtl" : "ltr",
+      langCode: faActive ? "fa" : "en",
+      goHome: () => this.scrollToId('home'),
+      goShop: () => this.scrollToId('shop'),
+      goAbout: () => this.scrollToId('about'),
+      goFaq: () => this.scrollToId('faq'),
+      goContact: () => this.scrollToId('contact'),
+      toggleShop: () => this.setState(s => ({ shopOpen: !s.shopOpen })),
+      shopMenuDisplay: this.state.shopOpen ? 'block' : 'none',
+      shopItems,
+      faqs,
+      setFa: () => this.setState({ lang: 'fa' }),
+      setEn: () => this.setState({ lang: 'en' }),
+      faBg: faActive ? '#fdf8f5' : 'transparent',
+      faColor: faActive ? '#6e1230' : '#fdf8f5',
+      enBg: !faActive ? '#fdf8f5' : 'transparent',
+      enColor: !faActive ? '#6e1230' : '#fdf8f5',
+      events,
+      activeName: t.events[cur],
+      trackTransform: "translate(-" + (cur * STEP + 150) + "px, -50%)",
+      prev: () => this.goEv(cur - 1),
+      next: () => this.goEv(cur + 1),
+      dots,
+      marqueeItems: React.createElement(React.Fragment, null, seq),
+      advantages,
+      categories,
+      products,
+    };
+  }
+}
+</script>
+</body>
+
+</html>

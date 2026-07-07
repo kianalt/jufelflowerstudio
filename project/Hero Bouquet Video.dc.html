@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;background:#faf7f1;}
+</style>
+</helmet>
+
+<div style="font-family:'Jost',sans-serif;color:#454828;background:#faf7f1;min-height:100vh;">
+
+  <!-- Announcement bar -->
+  <div style="background:#6b7252;color:#f3efe4;display:flex;align-items:center;justify-content:center;gap:28px;height:38px;font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.28em;text-transform:uppercase;">
+    <span>Shop Our Best Sellers&nbsp;&nbsp;&#8594;</span>
+  </div>
+
+  <!-- Header -->
+  <header style="background:#fdfbf6;border-bottom:1px solid #eae3d4;">
+    <div style="max-width:1280px;margin:0 auto;padding:0 48px;height:92px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;">
+      <nav style="display:flex;gap:34px;font-family:'Cormorant Garamond',serif;font-size:17px;letter-spacing:.04em;color:#4f5331;">
+        <span style="cursor:pointer;">Home</span>
+        <span style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;">Shop <span style="font-size:10px;">&#9662;</span></span>
+        <span style="cursor:pointer;">About</span>
+        <span style="cursor:pointer;">Contact</span>
+      </nav>
+      <div style="width:86px;height:86px;border-radius:50%;border:1px solid #b9a98a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.04em;color:#4f5331;">BLOOM <span style="font-family:'Pinyon Script',cursive;font-size:15px;">&amp;</span> BLOSSOM</div>
+        <div style="width:30px;height:1px;background:#b9a98a;margin:4px 0;"></div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:8px;letter-spacing:.34em;color:#8a8666;">FLOWER BOUTIQUE</div>
+      </div>
+      <div style="display:flex;gap:22px;align-items:center;justify-content:flex-end;color:#4f5331;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3.5-6 7-6s7 2 7 6"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section style="background:#ece3d4;">
+    <div style="max-width:1280px;margin:0 auto;padding:72px 48px;display:grid;grid-template-columns:1.04fr 0.96fr;gap:72px;align-items:center;">
+
+      <!-- copy -->
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.3em;text-transform:uppercase;font-size:14px;color:#9aa078;">Handcrafted daily</div>
+        <h1 style="margin:18px 0 0;font-family:'Cormorant Garamond',serif;font-weight:500;color:#5b6038;font-size:72px;line-height:1.02;">
+          Express <span style="font-family:'Pinyon Script',cursive;font-weight:400;color:#7c8154;font-size:96px;">wishes</span><br>
+          <span style="font-style:italic;">with</span> <span style="font-family:'Pinyon Script',cursive;font-weight:400;color:#7c8154;font-size:96px;">flowers</span>
+        </h1>
+        <p style="font-family:'Jost',sans-serif;font-weight:300;font-size:17px;line-height:1.8;color:#6a6c4f;max-width:440px;margin:30px 0 0;">
+          Watch each arrangement come to life in our studio &mdash; seasonal stems, hand-selected at dawn and styled just for you.
+        </p>
+        <div style="display:flex;gap:18px;align-items:center;margin-top:38px;">
+          <button style="background:#c08b76;color:#fff;border:none;border-radius:26px;padding:16px 48px;font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;">Shop Now</button>
+          <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:#5b6038;border-bottom:1px solid #b9a98a;padding-bottom:3px;cursor:pointer;">Our story</span>
+        </div>
+      </div>
+
+      <!-- video panel -->
+      <div style="position:relative;display:flex;justify-content:center;">
+        <!-- soft backdrop -->
+        <div style="position:absolute;top:24px;right:6%;width:78%;height:94%;background:#dfe2da;border-radius:240px 240px 10px 10px;"></div>
+        <div style="position:relative;width:460px;max-width:100%;aspect-ratio:9/14;border-radius:230px 230px 12px 12px;overflow:hidden;box-shadow:0 26px 60px rgba(70,72,40,.24);background:#e7e1d3;">
+          <video id="bloom-hero-video" src="bloom-video.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(70,72,40,.16),rgba(70,72,40,0) 42%);pointer-events:none;"></div>
+          <div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;color:#fdfbf6;pointer-events:none;">
+            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:24px;letter-spacing:.06em;line-height:1;">Jufel Flower Studio</div>
+          </div>
+        </div>
+        <!-- caption chip -->
+        <div style="position:absolute;left:2%;bottom:34px;background:#fdfbf6;border-radius:4px;padding:14px 22px;box-shadow:0 10px 26px rgba(70,72,40,.16);direction:rtl;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#54582f;">ترکیب گل و هنر</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- marquee -->
+  <div style="background:#6b7252;color:#eee8da;overflow:hidden;white-space:nowrap;height:44px;display:flex;align-items:center;font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.16em;justify-content:center;gap:46px;">
+    <span>Free shipping on orders over $50</span><span style="opacity:.5;">&bull;</span><span>Same-day local delivery</span><span style="opacity:.5;">&bull;</span><span>Shop our new arrivals</span>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const v = document.getElementById('bloom-hero-video');
+    if (!v) return;
+    this._v = v;
+    // Muted autoplay must be guaranteed via properties, not just attributes.
+    v.muted = true;
+    v.defaultMuted = true;
+    v.autoplay = true;
+    v.loop = true;
+    v.playsInline = true;
+
+    // Trim the outro: stop before the ARTISAN logo fades in (~9.7s).
+    const END = 9.4;
+    v.loop = false;
+
+    const play = () => {
+      if (!v.paused) return;
+      const pr = v.play();
+      if (pr && pr.catch) pr.catch(() => {});
+    };
+
+    const restore = () => {
+      try {
+        const saved = parseFloat(localStorage.getItem('bloomHeroVideoTime') || '0');
+        if (isFinite(saved) && saved > 0.2 && saved < END - 0.3) v.currentTime = saved;
+      } catch (e) {}
+      play();
+    };
+    if (v.readyState >= 1) restore();
+    else v.addEventListener('loadedmetadata', restore, { once: true });
+
+    // Keep nudging play() until it sticks (covers autoplay-policy + remount races).
+    let tries = 0;
+    this._poll = setInterval(() => {
+      play();
+      if (!v.paused) tries++; else tries = 0;
+      if (tries > 6) { clearInterval(this._poll); this._poll = null; }
+    }, 500);
+
+    this._onTime = () => {
+      if (v.currentTime >= END) { v.currentTime = 0; play(); return; }
+      try { localStorage.setItem('bloomHeroVideoTime', String(v.currentTime)); } catch (e) {}
+    };
+    v.addEventListener('timeupdate', this._onTime);
+    this._onEnded = () => { v.currentTime = 0; play(); };
+    v.addEventListener('ended', this._onEnded);
+    this._onCanPlay = play;
+    v.addEventListener('canplay', this._onCanPlay);
+    this._onVis = () => { if (!document.hidden) play(); };
+    document.addEventListener('visibilitychange', this._onVis);
+  }
+  componentWillUnmount() {
+    const v = this._v;
+    if (this._poll) { clearInterval(this._poll); this._poll = null; }
+    if (this._onVis) document.removeEventListener('visibilitychange', this._onVis);
+    if (!v) return;
+    if (this._onTime) v.removeEventListener('timeupdate', this._onTime);
+    if (this._onEnded) v.removeEventListener('ended', this._onEnded);
+    if (this._onCanPlay) v.removeEventListener('canplay', this._onCanPlay);
+  }
+}
+</script>
+</body>
+</html>
